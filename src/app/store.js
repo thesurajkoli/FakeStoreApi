@@ -1,0 +1,15 @@
+import { configureStore } from '@reduxjs/toolkit';
+import { setupListeners } from '@reduxjs/toolkit/query';
+import authReducer from '../features/auth/authSlice';
+import { productsApi } from '../features/products/productsApi';
+
+export const store = configureStore({
+  reducer: {
+    auth: authReducer,
+    [productsApi.reducerPath]: productsApi.reducer,
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(productsApi.middleware),
+});
+
+setupListeners(store.dispatch);
